@@ -1,0 +1,22 @@
+version: '3.9'
+services:
+  premier-league-mvc:
+    image: emilesherrott/klein-premier-league-mvc:0.0.1.RELEASE
+    ports:
+      - "80:80"
+    restart: always
+    depends_on:
+      - premier-league-db
+    networks:
+      - premier-league-network
+
+  premier-league-db:
+    image: emilesherrott/klein-premier-league-db:0.0.1.RELEASE
+    ports:
+      - "5432:5432"
+    restart: always
+    networks:
+      - premier-league-network
+      
+networks:
+  premier-league-network:
